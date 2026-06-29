@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trendy Gohona | Premium Handcrafted Jewelry Boutique</title>
+  <meta name="description" content="Shop exquisite, handcrafted, traditional and fusion jewelry at Trendy Gohona. Discover oxidized silver, Kundan, pearl, and clay collections. Custom orders available.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header id="main-header">
+    <div class="container nav-container">
+      <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      
+      <div class="logo">
+        <a href="#home">
+          <!-- We use the generated luxury brand logo -->
+          <img src="images/logo.png" alt="Trendy Gohona Logo" id="logo-img">
+        </a>
+      </div>
+      
+      <nav>
+        <ul class="nav-links" id="nav-menu">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#try-on">Virtual Try-On</a></li>
+          <li><a href="#artistry">Our Artistry</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <button class="nav-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="nav-btn" id="cart-toggle-btn" title="View Shopping Cart" aria-label="View Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-slider" id="hero-slider">
+      <!-- We use the generated luxury horizontal banner -->
+      <div class="slide active" style="background-image: url('images/hero_bg.png');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-subtitle">Handcrafted Elegance</span>
+      <h1 class="hero-title">Timeless Artistry for the Modern Soul</h1>
+      <p class="hero-description">Explore our curated collections of premium handcrafted, traditional, and fusion South Asian jewelry. Crafted with love, designed for royalty.</p>
+      <div class="hero-buttons">
+        <a href="#shop" class="gold-btn">Explore Shop</a>
+        <a href="#try-on" class="outline-btn">Try On Virtual</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections Showcase (Categories) -->
+  <section class="section-padding" id="collections">
+    <div class="container">
+      <div class="section-title">
+        <h2>Curated Collections</h2>
+        <p>Discover our signature jewelry ranges, meticulously handcrafted to bring out your inner royalty.</p>
+      </div>
+      
+      <div class="categories-grid">
+        <!-- Oxidized Silver -->
+        <div class="category-card glass-card" onclick="filterCategory('Oxidized')">
+          <div class="category-img" style="background-image: url('images/prod_oxidized.png');"></div>
+          <div class="category-overlay">
+            <h3>Oxidized Silver</h3>
+            <span>Bohemian Elegance &bull; Explore</span>
+          </div>
+        </div>
+        
+        <!-- Royal Kundan -->
+        <div class="category-card glass-card" onclick="filterCategory('Kundan')">
+          <div class="category-img" style="background-image: url('images/prod_kundan.png');"></div>
+          <div class="category-overlay">
+            <h3>Royal Kundan</h3>
+            <span>Bridal &amp; Festive &bull; Explore</span>
+          </div>
+        </div>
+        
+        <!-- Handcrafted Clay -->
+        <div class="category-card glass-card" onclick="filterCategory('Clay')">
+          <div class="category-img" style="background-image: url('images/prod_clay.png');"></div>
+          <div class="category-overlay">
+            <h3>Artistic Clay</h3>
+            <span>Folk Art Fusion &bull; Explore</span>
+          </div>
+        </div>
+        
+        <!-- Premium Pearl -->
+        <div class="category-card glass-card" onclick="filterCategory('Pearl')">
+          <div class="category-img" style="background-image: url('images/prod_pearl.png');"></div>
+          <div class="category-overlay">
+            <h3>Classic Pearl</h3>
+            <span>Minimalist Grace &bull; Explore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="section-padding" id="shop">
+    <div class="container">
+      <div class="section-title">
+        <h2>Exquisite Catalog</h2>
+        <p>Browse our complete catalog of necklaces, chokers, jhumkas, and premium sets.</p>
+      </div>
+      
+      <div class="catalog-controls glass-card">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="catalog-search" placeholder="Search by name, material, style...">
+        </div>
+        
+        <div class="filter-group" id="filter-buttons">
+          <button class="filter-btn active" onclick="filterProducts('all', this)">All Items</button>
+          <button class="filter-btn" onclick="filterProducts('Oxidized', this)">Oxidized</button>
+          <button class="filter-btn" onclick="filterProducts('Kundan', this)">Kundan</button>
+          <button class="filter-btn" onclick="filterProducts('Clay', this)">Clay</button>
+          <button class="filter-btn" onclick="filterProducts('Pearl', this)">Pearl</button>
+        </div>
+        
+        <div class="sort-select">
+          <select id="catalog-sort" aria-label="Sort Catalog Items">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name-asc">Alphabetical: A-Z</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- Catalog Grid -->
+      <div class="products-grid" id="catalog-grid">
+        <!-- Products injected dynamically by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Try-On Section -->
+  <section class="section-padding" id="try-on" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Virtual Try-On Mirror</h2>
+        <p>Upload your portrait picture and overlay our exquisite necklaces to visualize your styling.</p>
+      </div>
+      
+      <div class="tryon-wrapper">
+        <!-- Try-On Studio -->
+        <div class="tryon-studio glass-card" id="tryon-studio-box">
+          <div class="studio-placeholder" id="studio-placeholder-text">
+            <i class="fa-solid fa-camera"></i>
+            <p>Upload a front-facing selfie or portrait image to activate the try-on mirror.</p>
+            <label for="selfie-upload-input" class="gold-btn">
+              Upload Portrait
+            </label>
+            <input type="file" id="selfie-upload-input" accept="image/*" style="display: none;">
+          </div>
+          
+          <div class="tryon-canvas-container" id="tryon-canvas-container">
+            <img src="" alt="User Portrait" id="user-image-preview">
+            <!-- Selected jewelry image overlaid -->
+            <div class="draggable-jewelry" id="draggable-jewelry-item">
+              <img src="" alt="Jewelry Preview" id="tryon-jewelry-img">
+            </div>
+            
+            <!-- Controls to rotate, resize, delete -->
+            <div class="studio-controls">
+              <button class="studio-control-btn" id="btn-scale-up" title="Scale Up"><i class="fa-solid fa-plus"></i></button>
+              <button class="studio-control-btn" id="btn-scale-down" title="Scale Down"><i class="fa-solid fa-minus"></i></button>
+              <button class="studio-control-btn" id="btn-rotate-left" title="Rotate Left"><i class="fa-solid fa-rotate-left"></i></button>
+              <button class="studio-control-btn" id="btn-rotate-right" title="Rotate Right"><i class="fa-solid fa-rotate-right"></i></button>
+              <button class="studio-control-btn" id="btn-remove-selfie" title="Clear Canvas" style="border-color: #ff4d4d; color: #ff4d4d;"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Try-On Instructions & Selection -->
+        <div class="tryon-instructions">
+          <h3>Try It On Instantly</h3>
+          <p>Find the perfect match for your outfit! Choose a jewelry piece below and position it on your portrait to see how it fits.</p>
+          
+          <ul class="tryon-steps">
+            <li>
+              <div class="step-num">1</div>
+              <span>Upload a well-lit, front-facing portrait.</span>
+            </li>
+            <li>
+              <div class="step-num">2</div>
+              <span>Select any jewelry piece from the options below.</span>
+            </li>
+            <li>
+              <div class="step-num">3</div>
+              <span>Drag the jewelry item onto your neck/ears, and use the scale/rotate buttons to adjust the sizing.</span>
+            </li>
+          </ul>
+          
+          <!-- Items to Try On -->
+          <div class="try-item-select" id="try-item-thumbnails">
+            <!-- Injected by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Artistry (About Us) Section -->
+  <section class="section-padding" id="artistry">
+    <div class="container artistry-container">
+      <div class="artistry-content">
+        <span class="hero-subtitle">Our Heritage</span>
+        <h3>Pure Handcrafted Soul in Every Bead</h3>
+        <p>Trendy Gohona represents the preservation of heritage and the celebrating of identity. Every single necklace, nose pin, jhumka, and clay piece we create is handcrafted from scratch by local artisans in Bangladesh.</p>
+        <p>Combining time-tested techniques with contemporary designs, we ensure that every piece is unique. When you wear a piece from Trendy Gohona, you wear a piece of cultural history, hand-painted with care and designed with elegance.</p>
+        
+        <div class="artistry-features">
+          <div class="feature-box">
+            <i class="fa-solid fa-hands"></i>
+            <h4>100% Handcrafted</h4>
+            <p>Every single design is crafted manually by our visual artist team.</p>
+          </div>
+          <div class="feature-box">
+            <i class="fa-solid fa-gem"></i>
+            <h4>Premium Quality</h4>
+            <p>We source authentic gems, high-grade brass, and custom paints.</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="artistry-image">
+        <!-- We use the generated clay jewelry image showing details of craft -->
+        <img src="images/prod_clay.png" alt="Handcrafted Clay Artistry Detail">
+        <div class="artistry-badge">
+          <span class="badge-num">50K+</span>
+          <span class="badge-text">Happy Wearers</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer-box">
+    <div class="cart-header">
+      <h3>Your Bag</h3>
+      <button class="close-cart-btn" id="close-cart-btn-click" aria-label="Close Shopping Bag Drawer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    
+    <div class="cart-items" id="cart-items-container">
+      <!-- Added cart items injected dynamically -->
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Items Subtotal:</span>
+        <span id="cart-subtotal">0 BDT</span>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery Fee:</span>
+        <span id="cart-shipping">0 BDT</span>
+      </div>
+      <div class="cart-summary-row total">
+        <span>Total Price:</span>
+        <span id="cart-total">0 BDT</span>
+      </div>
+      
+      <div class="cart-actions">
+        <button class="gold-btn" id="checkout-btn-click">Proceed to Checkout</button>
+        <button class="outline-btn" id="continue-shopping-btn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-content">
+      <button class="close-modal-btn" onclick="closeProductModal()" aria-label="Close Product Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="product-detail-layout" id="product-detail-layout-container">
+        <!-- Dynamically injected product details -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout/Order Modal -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-content">
+      <button class="close-modal-btn" onclick="closeCheckoutModal()" aria-label="Close Checkout Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="checkout-layout">
+        <h2 class="checkout-title font-serif">Secure Order Checkout</h2>
+        
+        <div class="checkout-grid">
+          <!-- Order Form -->
+          <form id="order-form" onsubmit="submitOrder(event)">
+            <div class="form-group">
+              <label for="cust-name">Full Name *</label>
+              <input type="text" id="cust-name" required placeholder="e.g., Sadia Rahman">
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cust-phone">Phone Number *</label>
+                <input type="tel" id="cust-phone" required placeholder="e.g., 017xxxxxxxx">
+              </div>
+              <div class="form-group">
+                <label for="cust-area">Delivery Zone *</label>
+                <select id="cust-area" required onchange="updateShippingCost(this.value)">
+                  <option value="" disabled selected>Select your city/zone</option>
+                  <option value="inside-dhaka">Inside Dhaka (80 BDT)</option>
+                  <option value="outside-dhaka">Outside Dhaka (150 BDT)</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="cust-address">Delivery Address *</label>
+              <textarea id="cust-address" required rows="3" placeholder="Apartment, House number, street name, city area..."></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label>Payment Method *</label>
+              <div class="payment-options">
+                <div class="payment-option selected" onclick="selectPayment('cod')">
+                  <i class="fa-solid fa-hand-holding-dollar"></i>
+                  <span>Cash on Delivery</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment('bkash')">
+                  <i class="fa-solid fa-mobile-screen"></i>
+                  <span>bKash (Send Money)</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment('nagad')">
+                  <i class="fa-solid fa-wallet"></i>
+                  <span>Nagad (Send Money)</span>
+                </div>
+              </div>
+              <input type="hidden" id="cust-payment" value="cod">
+            </div>
+            
+            <button type="submit" class="gold-btn" style="width: 100%; margin-top: 20px;">
+              Place Order via WhatsApp
+            </button>
+          </form>
+          
+          <!-- Summary Display -->
+          <div class="order-summary-box glass-card">
+            <h3>Order Summary</h3>
+            <div id="checkout-items-list" style="margin-bottom: 20px; max-height: 200px; overflow-y: auto;">
+              <!-- Item list injected by JS -->
+            </div>
+            <div class="order-summary-item">
+              <span>Items Total:</span>
+              <strong id="summary-subtotal">0 BDT</strong>
+            </div>
+            <div class="order-summary-item">
+              <span>Delivery Cost:</span>
+              <strong id="summary-shipping">0 BDT</strong>
+            </div>
+            <div class="order-summary-item" style="border-top: 1px dashed var(--glass-border); padding-top: 15px; font-size: 1.1rem;">
+              <span>Grand Total:</span>
+              <strong id="summary-total" style="color: var(--accent-gold);">0 BDT</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Actions (WhatsApp & Messenger ordering) -->
+  <div class="floating-actions">
+    <!-- Messenger direct message -->
+    <a href="https://m.me/TrendyGohona" target="_blank" class="floating-btn messenger-btn" title="Chat on Messenger" aria-label="Chat on Messenger">
+      <i class="fa-brands fa-facebook-messenger"></i>
+    </a>
+    
+    <!-- WhatsApp Chat order -->
+    <a href="https://wa.me/8801700000000" target="_blank" class="floating-btn whatsapp-btn" id="floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    
+    <!-- Scroll To Top button -->
+    <button class="floating-btn scroll-top-btn" id="scroll-top-btn" title="Scroll to Top" aria-label="Scroll to Top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-column">
+        <h3>Trendy Gohona</h3>
+        <p>Exquisite handcrafted traditional and trendy jewelry collections made by local artisans. Elevate your presence with designs that have a soul.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/TrendyGohona" target="_blank" class="social-icon" aria-label="Facebook Page"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank" class="social-icon" aria-label="Instagram Profile"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" class="social-icon" aria-label="YouTube Channel"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#shop">Shop Catalog</a></li>
+          <li><a href="#try-on">Virtual Try-On Mirror</a></li>
+          <li><a href="#artistry">Our Heritage</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Customer Care</h3>
+        <ul class="footer-links">
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#shipping">Shipping &amp; Delivery Policies</a></li>
+          <li><a href="#returns">Exchange &amp; Returns</a></li>
+          <li><a href="#faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Get in Touch</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Dhanmondi, Dhaka - 1209, Bangladesh</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone"></i>
+            <span>+880 1700-000000</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope"></i>
+            <span>support@trendygohona.com</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Trendy Gohona. All Rights Reserved. Crafted with passion by Antigravity.</p>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
